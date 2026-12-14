@@ -8,10 +8,10 @@ It is built for writing long-form prose in the terminal: paragraph alignment, in
 
 ## Install
 
-Download a prebuilt binary for macOS, Linux, or Windows from [GitHub Releases](https://github.com/LeonardoAmadeo/Ordet/releases/latest), or install with a stable [Rust toolchain](https://rustup.rs/):
+Download a prebuilt binary for macOS, Linux, or Windows from [GitHub Releases](https://github.com/LeonardoAmadeo/Ordet/releases/latest), or install with [Rust](https://rustup.rs/) 1.88 or newer:
 
 ```sh
-cargo install --git https://github.com/LeonardoAmadeo/Ordet ordet
+cargo install ordet
 ```
 
 On Linux, `wl-copy`/`wl-paste` (Wayland) or `xclip`/`xsel` (X11) are used for the system clipboard when available.
@@ -61,7 +61,7 @@ Settings, crash recovery (`recovery.json`), and revision history (`history.json`
 
 The workspace has three crates: `crates/ordet` (the word processor), `crates/ordet-tui-framework` (the custom ANSI diff renderer, buffer, layout, keymap, focus, and task pool), and `crates/ordet-format` (`.ord` parsing, serialization, and atomic writes).
 
-Ordet is developed on macOS and tested in CI on macOS, Linux (PTY), and Windows (ConPTY — Windows Terminal or WezTerm recommended).
+Ordet is developed on macOS and tested in CI on macOS, Linux (PTY), and Windows (ConPTY — Windows Terminal or WezTerm recommended). The minimum supported Rust version is 1.88.
 
 ## License
 

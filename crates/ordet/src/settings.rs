@@ -135,8 +135,8 @@ pub fn settings_path() -> Result<PathBuf, String> {
 
     let config_dir = dirs::config_dir()
         .ok_or_else(|| "No platform config directory is available".to_string())?;
-    // Keep the beta data directory while the command becomes `ordet`:
-    // existing settings, history, and recovery stay where users left them.
+    // Keep the legacy `ordet-tui` data directory: existing settings, history,
+    // and recovery stay where users left them.
     Ok(config_dir.join("ordet-tui").join("settings.json"))
 }
 

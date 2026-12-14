@@ -1,12 +1,12 @@
-# Ordet beta release checklist
+# Ordet release checklist
 
 Run the automated gate from a clean checkout:
 
 ```bash
 cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace --all-targets -- --test-threads=1
-cargo build --release -p ordet
+cargo clippy --workspace --all-targets --locked -- -D warnings
+cargo test --workspace --all-targets --locked -- --test-threads=1
+cargo build --release --locked -p ordet
 ```
 
 Then run `target/release/ordet` in the terminal application you intend to
@@ -31,14 +31,31 @@ support and complete this manual smoke test:
 11. Save over an existing file and confirm the old file remains complete until
     the atomic replacement succeeds.
 
-Publish only the source tree plus the two license files. State that this is a
-beta, list supported platforms/terminals actually smoke-tested, and link to
-the issue tracker for data-loss or rendering reports.
+## Publishing
 
-Platform status for 0.1.0:
+All three crates share the workspace version. Publish in dependency order and
+let the registry finish indexing between steps:
+
+```bash
+cargo publish -p ordet-format
+cargo publish -p ordet-tui-framework
+cargo publish -p ordet
+```
+
+Before tagging, confirm every crate packages cleanly:
+
+```bash
+cargo package --workspace --locked
+```
+
+Tag the release as `v0.2.0`, push the tag, and let the release workflow build
+the macOS, Linux, and Windows binaries. Publish the source tree plus the two
+license files, list the platforms and terminals actually smoke-tested, and
+link to the issue tracker for data-loss or rendering reports.
+
+## Platform status for 0.2.0
 
 - macOS: local interactive smoke test.
-- Linux: Ubuntu CI build/test; X11/Wayland interactive testing is tracked for
-  the next release.
-- Windows: native CI build/test and `.exe` launch; labeled experimental until
-  an interactive Windows Terminal test and community feedback arrive.
+- Linux: Ubuntu CI build and PTY smoke test.
+- Windows: native CI build, ConPTY smoke test, and `.exe` launch. Windows
+  Terminal or WezTerm is recommended.

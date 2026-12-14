@@ -12,8 +12,8 @@ focused changes are easiest to review and safest to ship.
 
    ```bash
    cargo fmt --all -- --check
-   cargo clippy --workspace --all-targets -- -D warnings
-   cargo test --workspace -- --test-threads=1
+   cargo clippy --workspace --all-targets --locked -- -D warnings
+   cargo test --workspace --all-targets --locked -- --test-threads=1
    ```
 
 4. Test interactive terminal behaviour manually when your change touches input,
