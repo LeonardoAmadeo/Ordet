@@ -246,6 +246,27 @@ fn status_messages_collapse_home_and_keep_the_tail() {
 }
 
 #[test]
+fn welcome_wordmark_shows_a_stable_version_label() {
+    let state = AppState::new(
+        Vec::new(),
+        Vec::new(),
+        ThemeSelection::default(),
+        None,
+        12,
+        Some(false),
+    );
+    let lines =
+        super::welcome_wordmark_lines(state.theme_palette(), ordet_tui_framework::Color::Reset, 80);
+    let text: String = lines
+        .iter()
+        .flat_map(|line| line.spans.iter())
+        .map(|span| span.content.as_str())
+        .collect();
+    assert!(text.contains(&format!("v{}", env!("CARGO_PKG_VERSION"))));
+    assert!(!text.contains("beta"), "stable release must not say beta");
+}
+
+#[test]
 fn welcome_rail_runs_strip_to_bottom_and_footer_clears_it() {
     let area = ordet_tui_framework::Rect::new(0, 0, 200, 55);
     let layout = super::welcome_layout(area, true);

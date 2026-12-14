@@ -181,6 +181,10 @@ pub fn write_bytes_atomically(path: &Path, bytes: &[u8]) -> std::io::Result<()> 
             let _ = fs::set_permissions(&temporary, metadata.permissions());
         }
         rename_replacing(&temporary, path)?;
+        // The file contents are on disk, but the rename itself is only
+        // durable once the parent directory is synced. Best effort: the
+        // save has already succeeded, so a failure here must not report it.
+        sync_parent_directory(path);
         Ok(())
     })();
 
@@ -214,6 +218,26 @@ fn rename_replacing(from: &Path, to: &Path) -> std::io::Result<()> {
     #[cfg(not(windows))]
     {
         fs::rename(from, to)
+    }
+}
+
+/// Best-effort directory fsync so a crash immediately after the rename cannot
+/// resurrect the previous file. Windows has no directory handle to sync; NTFS
+/// journals the rename itself.
+fn sync_parent_directory(path: &Path) {
+    #[cfg(unix)]
+    {
+        if let Some(parent) = path.parent() {
+            if !parent.as_os_str().is_empty() {
+                if let Ok(directory) = fs::File::open(parent) {
+                    let _ = directory.sync_all();
+                }
+            }
+        }
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = path;
     }
 }
 

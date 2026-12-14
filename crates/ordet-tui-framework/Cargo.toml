@@ -2,6 +2,7 @@
 name = "ordet-tui-framework"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Lightweight, event-driven TUI framework with coalescing ANSI diff rendering, explicit layout, keymaps, focus, and a background task pool"
@@ -10,7 +11,7 @@ keywords = ["tui", "terminal", "ui", "ansi", "framework"]
 categories = ["command-line-interface", "gui"]
 
 [dependencies]
-crossterm = "0.28"
-unicode-segmentation = "1.12"
+crossterm = "0.29"
+unicode-segmentation = "1.14"
 unicode-width = "0.2"
 crossbeam-channel = "0.5"

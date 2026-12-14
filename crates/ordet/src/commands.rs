@@ -154,9 +154,9 @@ pub enum Action {
     OpenWordTargetPrompt,
     OpenAlignmentPrompt,
     AlignParagraph(ParagraphAlignment),
-    /// Settings marker for the dormant language row. The welcome/browser
-    /// translations remain in the binary; the row returns when the English-
-    /// only beta ends.
+    /// Settings marker for the dormant language row. The welcome and
+    /// file-browser translations remain in the binary, but the row stays
+    /// hidden until every surface is localized.
     #[allow(dead_code)]
     CycleLanguage,
     ToggleLineNumbers,

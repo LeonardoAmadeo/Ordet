@@ -4,7 +4,8 @@
 
 | Version | Supported |
 | ------- | --------- |
-| 0.1.x-beta | Yes, active beta, please report issues |
+| 0.2.x | Yes, current stable release, please report issues |
+| 0.1.x | No, upgrade to 0.2.x |
 
 Ordet is local-first and makes no network requests. Ordet never sends
 document text anywhere and never rewrites text on its own.
@@ -15,7 +16,7 @@ document text anywhere and never rewrites text on its own.
   file-handling vulnerabilities.
 - Contact the maintainers privately with: Ordet version (`ordet -V`),
   OS/terminal name and size, and steps to reproduce.
-- Expect an acknowledgement within 72 hours. Fixes ship as a new beta tag with
+- Expect an acknowledgement within 72 hours. Fixes ship as a new release with
   a CHANGELOG entry; credit on request.
 
 ## Handling Notes

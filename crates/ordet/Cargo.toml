@@ -2,6 +2,7 @@
 name = "ordet"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Terminal-first Ordet word processor binary"
@@ -14,25 +15,25 @@ name = "ordet"
 path = "src/main.rs"
 
 [dependencies]
-base64 = "0.22"
-crossterm = "0.28"
-dirs = "5"
+base64 = "0.23"
+crossterm = "0.29"
+dirs = "7"
 dunce = "1"
-ordet-format = { version = "0.1.1", path = "../ordet-format" }
-ordet-tui-framework = { version = "0.1.1", path = "../ordet-tui-framework" }
-regex = "1.12"
+ordet-format = { version = "0.2.0", path = "../ordet-format" }
+ordet-tui-framework = { version = "0.2.0", path = "../ordet-tui-framework" }
+regex = "1.13"
 ropey = "1.6"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-time = { version = "=0.3.36", features = ["local-offset"] }
-unicode-segmentation = "1.12"
+time = { version = "0.3.55", features = ["local-offset"] }
+unicode-segmentation = "1.14"
 unicode-width = "0.2"
 urlencoding = "2"
 
 [target.'cfg(unix)'.dependencies]
-signal-hook = "0.3"
+signal-hook = "0.4"
 
 [target.'cfg(windows)'.dependencies]
 arboard = { version = "3", default-features = false }
 ctrlc = "3"
-winreg = "0.55"
+winreg = "0.56"

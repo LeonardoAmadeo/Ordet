@@ -111,7 +111,7 @@ pub(super) fn welcome_wordmark_lines(
     background: Color,
     width: u16,
 ) -> Vec<Line> {
-    let subtitle = format!("beta v{APP_VERSION}");
+    let subtitle = format!("v{APP_VERSION}");
 
     if width < 18 {
         return vec![

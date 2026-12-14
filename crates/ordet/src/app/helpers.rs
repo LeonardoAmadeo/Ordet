@@ -609,7 +609,8 @@ pub(super) fn trash_directory() -> io::Result<PathBuf> {
                 "Local data directory is not available",
             )
         })?;
-        // Keep the beta trash location for the same reason as settings.
+        // Keep the legacy `ordet-tui` trash location for the same reason as
+        // settings.
         Ok(data.join("ordet-tui").join("Trash").join("files"))
     }
 
